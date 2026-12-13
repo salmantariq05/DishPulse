@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FF6B1A;
+  --color-on-primary: #141210;
+  --color-primary-container: #3D1D0D;
+  --color-on-primary-container: #FFB596;
+  --color-secondary: #E5A93C;
+  --color-on-secondary: #1A1408;
+  --color-secondary-container: #362912;
+  --color-on-secondary-container: #F7D794;
+  --color-tertiary: #5EC2A6;
+  --color-on-tertiary: #081F19;
+  --color-surface: #121214;
+  --color-surface-dim: #0D0D0F;
+  --color-surface-bright: #2A2A30;
+  --color-surface-container-lowest: #0D0D0F;
+  --color-surface-container-low: #18181B;
+  --color-surface-container: #202024;
+  --color-surface-container-high: #2A2A30;
+  --color-surface-container-highest: #34343B;
+  --color-on-surface: #F5F0E6;
+  --color-on-surface-variant: #C8C0B4;
+  --color-outline: #8E867B;
+  --color-outline-variant: #383531;
+  --color-success: #34D399;
+  --color-on-success: #06281E;
+  --color-warning: #FBBF24;
+  --color-on-warning: #241A04;
+  --color-error: #F87171;
+  --color-on-error: #2C0B0B;
+  --color-scrim: #000000;
+
+  --font-display: "Baskervville", Georgia, serif;
+  --font-headline: "Baskervville", Georgia, serif;
+  --font-title: "Lato", system-ui, sans-serif;
+  --font-body: "Lato", system-ui, sans-serif;
+  --font-label: "Lato", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  --spacing-page-margin: 24px;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 1.11;
+    letter-spacing: -0.5px;
+    font-weight: 400;
+  }
+  .text-headline-lg {
+    font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+    line-height: 1.18;
+    letter-spacing: -0.25px;
+    font-weight: 400;
+  }
+  .text-headline-md {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-title-lg {
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: 0px;
+    font-weight: 700;
+  }
+  .text-title-md {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.1px;
+    font-weight: 700;
+  }
+  .text-body-lg {
+    font-size: 16px;
+    line-height: 26px;
+    letter-spacing: 0.1px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0.15px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+    font-weight: 700;
+  }
+  .text-label-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+    font-weight: 700;
+  }
+  .text-mono-md {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.2px;
+    font-weight: 500;
+  }
+  .text-mono-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.3px;
+    font-weight: 500;
+  }
+  .duration-state-change {
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+  .duration-surface-enter {
+    transition-duration: 260ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.grain-overlay {
+  background-image: radial-gradient(rgba(245, 240, 230, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.stage-3d {
+  perspective: 1200px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.stage-3d:active {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-3d * {
+    transition: none !important;
+  }
+}

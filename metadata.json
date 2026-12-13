@@ -1,0 +1,6 @@
+{
+  "name": "DISHPULSE",
+  "description": "Real-Time Restaurant Dish Intelligence — Inspect individual dishes by branch, compare live service windows against 90-day baselines, and explore every culinary layer in 3D.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
