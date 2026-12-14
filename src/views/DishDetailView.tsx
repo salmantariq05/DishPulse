@@ -95,7 +95,7 @@ export function DishDetailView({
       });
       setTastingNote('');
       setSubmitSuccess(
-        `Experience logged for ${dish.name} (${branch}). Live 2h window updated locally.`
+        `Experience logged for ${dish.name} (${branch}). Your local demo feedback has been saved.`
       );
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : 'Could not save structured experience.');
@@ -169,7 +169,7 @@ export function DishDetailView({
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <span className="font-mono text-mono-sm text-primary uppercase">
-              {dish.category} • ${dish.price} · DEMO DATA
+              {dish.category} • {dish.price ? `PKR ${dish.price.toLocaleString()}` : 'Price not verified'} · SAMPLE MENU
             </span>
             <h1 className="font-headline text-display-lg text-on-surface text-balance">
               {dish.name}
