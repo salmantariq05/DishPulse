@@ -87,7 +87,7 @@ export function Dish3DViewport({
       if (explodePct > 15) {
         setReadoutText('Staged disassembly & internal cutaway active • Click any layer');
       } else {
-        setReadoutText(`Click “${exploreActionLabel}” to disassemble • Drag to orbit`);
+        setReadoutText(scrollControlled ? 'Scroll to separate layers • Scroll upward to reassemble' : `Click “${exploreActionLabel}” to disassemble • Drag to orbit`);
       }
     }
   }, [explodePct, exploreActionLabel]);
@@ -517,7 +517,7 @@ export function Dish3DViewport({
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
             <span className="font-mono text-mono-sm text-primary uppercase">
-              3D Dish Anatomy • HD Showcase
+              Procedural 3D Preview • Demo Model
             </span>
             <span className="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-tertiary">
               360° LIVE
@@ -620,7 +620,7 @@ export function Dish3DViewport({
           </span>
           <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container/85 border border-outline-variant/80 font-mono text-mono-sm text-on-surface-variant">
             <span className="w-1.5 h-1.5 rounded-full bg-tertiary" aria-hidden="true" />
-            STUDIO PBR • INTERNAL CUTAWAY
+            REAL MODEL ASSET PENDING
           </span>
         </div>
 
