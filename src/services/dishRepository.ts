@@ -45,7 +45,11 @@ function readStoredExperiences(): SubmittedExperience[] {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];\n    const validDishIds = new Set(INITIAL_DISHES.map((dish) => dish.id));\n    return parsed.filter((item): item is SubmittedExperience =>\n      Boolean(item && validDishIds.has(item.dishId) && BRANCH_LIST.includes(item.branch))\n    );
+    if (!Array.isArray(parsed)) return [];
+    const validDishIds = new Set(INITIAL_DISHES.map((dish) => dish.id));
+    return parsed.filter((item): item is SubmittedExperience =>
+      Boolean(item && validDishIds.has(item.dishId) && BRANCH_LIST.includes(item.branch))
+    );
   } catch {
     return [];
   }
