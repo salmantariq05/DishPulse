@@ -157,6 +157,7 @@ export function LandingView({
             fallbackImageUrl={pizzaDish.imageUrl}
             fallbackImageAlt={pizzaDish.imageAlt}
             exploreActionLabel="Explore Pizza"
+            scrollControlled
           />
         </div>
       </section>
