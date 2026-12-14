@@ -125,7 +125,7 @@ export function Dish3DViewport({
     setSelectedLayerIdx(-1);
     setExplodePct(0);
     setReadoutText(scrollControlled ? 'Scroll to separate layers • Scroll upward to reassemble' : `Click “${exploreActionLabel}” to disassemble • Drag to orbit`);
-  }, [rigKind, exploreActionLabel]);
+  }, [rigKind, exploreActionLabel, scrollControlled]);
 
   const selectLayerRef = useRef<(idx: number) => void>(() => {});
 
