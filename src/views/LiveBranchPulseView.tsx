@@ -43,14 +43,14 @@ export function LiveBranchPulseView({
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
             <span className="font-mono text-mono-sm text-tertiary uppercase">
-              Live Branch Pulse • DEMO DATA Simulation
+              Branch Feedback • Waiting for real visits
             </span>
           </div>
           <h1 className="font-headline text-headline-lg text-on-surface">
-            Tonight’s Kitchen Execution vs. 90-Day Baselines
+            Real experiences, organized by branch
           </h1>
           <p className="font-body text-body-md text-on-surface-variant max-w-2xl">
-            Monitor rolling 2-hour service windows alongside 7-day momentum and 90-day baselines across every tracked branch.
+            This page will show branch-level patterns after customers submit genuine dish experiences. No sample ratings are being presented as real data.
           </p>
         </div>
 
@@ -82,6 +82,14 @@ export function LiveBranchPulseView({
           ))}
         </div>
       </div>
+
+
+      {visibleBranches.length === 0 && (
+        <div className="rounded-xl border border-outline-variant bg-surface-container-low p-8 text-center">
+          <h2 className="font-headline text-headline-md text-on-surface">No verified branch data yet</h2>
+          <p className="mt-2 font-body text-body-md text-on-surface-variant">The demo catalogue is ready, but branch averages and historical trends will stay empty until genuine customer check-ins are collected.</p>
+        </div>
+      )}
 
       {/* Branch Execution Matrix */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -176,10 +184,10 @@ export function LiveBranchPulseView({
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-outline-variant">
           <div>
             <span className="font-mono text-mono-sm text-primary uppercase">
-              Service Feed • DEMO DATA &amp; Local Check-Ins
+              Service Feed • Customer Check-Ins
             </span>
             <h2 className="font-headline text-headline-md text-on-surface mt-1">
-              Recent Kitchen Pass Signals
+              Recent dish experiences
             </h2>
           </div>
 
