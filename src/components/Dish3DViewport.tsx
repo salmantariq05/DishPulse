@@ -11,6 +11,7 @@ interface Dish3DViewportProps {
   fallbackImageUrl: string;
   fallbackImageAlt: string;
   exploreActionLabel?: string;
+  scrollControlled?: boolean;
 }
 
 function detectSoftwareWebGL(): boolean {
@@ -40,6 +41,7 @@ export function Dish3DViewport({
   fallbackImageUrl,
   fallbackImageAlt,
   exploreActionLabel = 'Explore Pizza',
+  scrollControlled = false,
 }: Dish3DViewportProps) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const canvasMountRef = useRef<HTMLDivElement | null>(null);
@@ -89,6 +91,29 @@ export function Dish3DViewport({
       }
     }
   }, [explodePct, exploreActionLabel]);
+
+  useEffect(() => {
+    if (!scrollControlled) return;
+    let frame = 0;
+    const updateFromScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const element = viewportRef.current;
+        if (!element) return;
+        const rect = element.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+        setExplodePct(Math.round(progress * 100));
+      });
+    };
+    window.addEventListener('scroll', updateFromScroll, { passive: true });
+    window.addEventListener('resize', updateFromScroll);
+    updateFromScroll();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updateFromScroll);
+      window.removeEventListener('resize', updateFromScroll);
+    };
+  }, [scrollControlled]);
 
   // Reset selected layer and disassembly smoothly when switching 3D dish models
   useEffect(() => {
