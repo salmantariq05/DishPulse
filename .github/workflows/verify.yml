@@ -1,0 +1,15 @@
+name: Verify DishPulse
+on:
+  push:
+    branches: [feature/pakistan-dishpulse-redesign]
+  pull_request:
+    branches: [main]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --version && npm --version
+      - run: npm install --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run build

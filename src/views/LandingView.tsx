@@ -21,10 +21,10 @@ export function LandingView({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBranch, setSelectedBranch] = useState<BranchName | 'all'>('all');
 
-  const pizzaDish = dishes.find((d) => d.id === 'wood-fired-artisan-pizza') ?? dishes[0];
-  const wagyuDish = dishes.find((d) => d.id === 'dry-aged-wagyu-smash') ?? dishes[1] ?? dishes[0];
-  const octopusDish = dishes.find((d) => d.id === 'charred-octopus-nduja') ?? dishes[2] ?? dishes[0];
-  const ramenDish = dishes.find((d) => d.id === 'smoked-bone-marrow-ramen') ?? dishes[3] ?? dishes[0];
+  const pizzaDish = dishes.find((d) => d.category === 'Pizza') ?? dishes[0];
+  const burgerDish = dishes.find((d) => d.category === 'Burgers') ?? dishes[1] ?? dishes[0];
+  const bbqDish = dishes.find((d) => d.category === 'BBQ') ?? dishes[2] ?? dishes[0];
+  const karahiDish = dishes.find((d) => d.category === 'Karahi') ?? dishes[3] ?? dishes[0];
 
   const handleFormSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -34,22 +34,24 @@ export function LandingView({
   return (
     <div>
       {/* Hero Section with 3D Exploded Pizza Showcase */}
-      <section className="max-w-7xl mx-auto px-page-margin py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <section
+        data-explode-scroll="true"
+        className="max-w-7xl mx-auto px-page-margin py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center lg:min-h-[165vh] lg:items-start">
         {/* Left Editorial Copy */}
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant">
             <span className="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true" />
             <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-              DEMO DATA • 18 BRANCHES SIMULATED
+              PAKISTAN FOOD GUIDE • SAMPLE CATALOGUE
             </span>
           </div>
 
           <h1 className="font-headline text-display-lg text-on-surface text-balance">
-            Every dish, measured in real time.
+            Know what to order before you order.
           </h1>
 
           <p className="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
-            DISHPULSE separates tonight’s kitchen execution from last year’s hype. Inspect individual dishes by branch, compare live service windows against 90-day baselines, and explore every culinary layer before you order.
+            Explore Pakistani favourites and compare dish-level experiences at the branch you visit. Ratings will appear as customers share genuine feedback — no invented scores or review counts.
           </p>
 
           {/* Quick Restaurant & Branch Search */}
@@ -70,7 +72,7 @@ export function LandingView({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search restaurant or dish"
-                placeholder="Search restaurant (e.g. Ember & Rye)..."
+                placeholder="Search a dish or demo menu..."
                 className="w-full pl-9 pr-3 py-2 rounded-lg bg-transparent border-0 text-on-surface placeholder-outline font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
@@ -123,33 +125,33 @@ export function LandingView({
           <div className="grid grid-cols-3 pt-6 border-t border-outline-variant divide-x divide-outline-variant">
             <div className="flex flex-col gap-1 pr-4">
               <span className="font-mono text-mono-md text-tertiary tabular-nums">
-                {pizzaDish.live2h.toFixed(1)} / 5.0
+                No verified ratings
               </span>
               <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                Live 2h • n = {pizzaDish.liveN}
+                Live feedback begins with real visits
               </span>
             </div>
             <div className="flex flex-col gap-1 px-4">
               <span className="font-mono text-mono-md text-primary tabular-nums">
-                {pizzaDish.recent7d.toFixed(1)} / 5.0
+                Branch-specific
               </span>
               <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                Recent 7d • n = {pizzaDish.recentN}
+                Experiences, not generic stars
               </span>
             </div>
             <div className="flex flex-col gap-1 pl-4">
               <span className="font-mono text-mono-md text-secondary tabular-nums">
-                {pizzaDish.hist90d.toFixed(1)} / 5.0
+                PKR
               </span>
               <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                Hist 90d • n = {pizzaDish.histN.toLocaleString()}
+                Prices after menu verification
               </span>
             </div>
           </div>
         </div>
 
         {/* Right Interactive 3D Exploded Pizza Composition */}
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 lg:sticky lg:top-24 lg:self-start">
           <Dish3DViewport
             dishTitle={`${pizzaDish.name} — ${pizzaDish.branch}`}
             rigKind="pizza"
@@ -157,6 +159,7 @@ export function LandingView({
             fallbackImageUrl={pizzaDish.imageUrl}
             fallbackImageAlt={pizzaDish.imageAlt}
             exploreActionLabel="Explore Pizza"
+            scrollControlled
           />
         </div>
       </section>
@@ -166,10 +169,10 @@ export function LandingView({
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div className="flex flex-col gap-2">
             <span className="font-mono text-mono-sm text-primary uppercase">
-              Branch-Verified Dishes • DEMO DATA
+              Pakistani Food Favourites • SAMPLE MENU
             </span>
             <h2 className="font-headline text-headline-lg text-on-surface">
-              Tonight’s Highest-Signal Plates
+              Explore the menu
             </h2>
           </div>
 
@@ -189,19 +192,19 @@ export function LandingView({
           {/* Lead Feature (7 cols) */}
           <button
             type="button"
-            onClick={() => onOpenDish(wagyuDish.id)}
+            onClick={() => onOpenDish(burgerDish.id)}
             className="lg:col-span-7 group bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between text-left transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-container-lowest">
               <DishImage
-                src={wagyuDish.imageUrl}
-                alt={wagyuDish.imageAlt}
-                title={wagyuDish.name}
+                src={burgerDish.imageUrl}
+                alt={burgerDish.imageAlt}
+                title={burgerDish.name}
                 className="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]"
               />
               <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/90 border border-tertiary/40 font-label text-label-sm text-tertiary tabular-nums">
                 <span className="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true" />
-                Live 2h: {wagyuDish.live2h.toFixed(1)} (n = {wagyuDish.liveN})
+                Sample menu item
               </span>
             </div>
 
@@ -209,10 +212,10 @@ export function LandingView({
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="flex flex-col gap-1">
                   <h3 className="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">
-                    {wagyuDish.name}
+                    {burgerDish.name}
                   </h3>
                   <p className="font-body text-body-md text-on-surface-variant">
-                    {wagyuDish.restaurant} — {wagyuDish.branch} Branch
+                    {burgerDish.restaurant} — {burgerDish.branch} Branch
                   </p>
                 </div>
                 <span className="font-label text-label-sm text-primary inline-flex items-center gap-1">
@@ -226,26 +229,26 @@ export function LandingView({
               <div className="grid grid-cols-3 pt-4 border-t border-outline-variant divide-x divide-outline-variant">
                 <div className="pr-4">
                   <span className="block font-mono text-mono-sm text-tertiary tabular-nums">
-                    Live 2h: {wagyuDish.live2h.toFixed(1)}
+                    No verified ratings
                   </span>
                   <span className="block font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                    n = {wagyuDish.liveN}
+                    n = {burgerDish.liveN}
                   </span>
                 </div>
                 <div className="px-4">
                   <span className="block font-mono text-mono-sm text-on-surface tabular-nums">
-                    Recent 7d: {wagyuDish.recent7d.toFixed(1)}
+                    Awaiting real visits
                   </span>
                   <span className="block font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                    n = {wagyuDish.recentN}
+                    n = {burgerDish.recentN}
                   </span>
                 </div>
                 <div className="pl-4">
                   <span className="block font-mono text-mono-sm text-secondary tabular-nums">
-                    Hist 90d: {wagyuDish.hist90d.toFixed(1)}
+                    No historical data
                   </span>
                   <span className="block font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                    n = {wagyuDish.histN.toLocaleString()}
+                    n = {burgerDish.histN.toLocaleString()}
                   </span>
                 </div>
               </div>
@@ -257,14 +260,14 @@ export function LandingView({
             {/* Secondary Feature 1 */}
             <button
               type="button"
-              onClick={() => onOpenDish(octopusDish.id)}
+              onClick={() => onOpenDish(bbqDish.id)}
               className="flex-1 group bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden flex flex-col sm:flex-row text-left transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <div className="sm:w-44 h-48 sm:h-auto shrink-0 overflow-hidden bg-surface-container-lowest">
                 <DishImage
-                  src={octopusDish.imageUrl}
-                  alt={octopusDish.imageAlt}
-                  title={octopusDish.name}
+                  src={bbqDish.imageUrl}
+                  alt={bbqDish.imageAlt}
+                  title={bbqDish.name}
                   className="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]"
                 />
               </div>
@@ -272,19 +275,18 @@ export function LandingView({
                 <div className="flex flex-col gap-1.5 min-w-0">
                   <span className="inline-flex items-center gap-1.5 self-start font-mono text-mono-sm text-tertiary tabular-nums">
                     <span className="w-1.5 h-1.5 rounded-full bg-tertiary" aria-hidden="true" />
-                    Live 2h: {octopusDish.live2h.toFixed(1)} (n = {octopusDish.liveN})
+                    Sample menu item
                   </span>
                   <h3 className="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors">
-                    {octopusDish.name}
+                    {bbqDish.name}
                   </h3>
                   <p className="font-body text-body-md text-on-surface-variant">
-                    {octopusDish.restaurant} — {octopusDish.branch}
+                    {bbqDish.restaurant} — {bbqDish.branch}
                   </p>
                 </div>
                 <div className="pt-3 border-t border-outline-variant flex items-center justify-between">
                   <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                    7d: {octopusDish.recent7d.toFixed(1)} ({octopusDish.recentN}) • 90d:{' '}
-                    {octopusDish.hist90d.toFixed(1)} ({octopusDish.histN})
+                    Awaiting verified customer feedback
                   </span>
                   <span className="material-symbols-outlined text-primary text-title-md" aria-hidden="true">
                     arrow_forward
@@ -296,14 +298,14 @@ export function LandingView({
             {/* Secondary Feature 2 */}
             <button
               type="button"
-              onClick={() => onOpenDish(ramenDish.id)}
+              onClick={() => onOpenDish(karahiDish.id)}
               className="flex-1 group bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden flex flex-col sm:flex-row text-left transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <div className="sm:w-44 h-48 sm:h-auto shrink-0 overflow-hidden bg-surface-container-lowest">
                 <DishImage
-                  src={ramenDish.imageUrl}
-                  alt={ramenDish.imageAlt}
-                  title={ramenDish.name}
+                  src={karahiDish.imageUrl}
+                  alt={karahiDish.imageAlt}
+                  title={karahiDish.name}
                   className="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]"
                 />
               </div>
@@ -311,19 +313,18 @@ export function LandingView({
                 <div className="flex flex-col gap-1.5 min-w-0">
                   <span className="inline-flex items-center gap-1.5 self-start font-mono text-mono-sm text-primary tabular-nums">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
-                    Recent 7d: {ramenDish.recent7d.toFixed(1)} (n = {ramenDish.recentN})
+                    Sample menu item
                   </span>
                   <h3 className="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors truncate">
-                    {ramenDish.name}
+                    {karahiDish.name}
                   </h3>
                   <p className="font-body text-body-md text-on-surface-variant">
-                    {ramenDish.restaurant} — {ramenDish.branch}
+                    {karahiDish.restaurant} — {karahiDish.branch}
                   </p>
                 </div>
                 <div className="pt-3 border-t border-outline-variant flex items-center justify-between">
                   <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                    2h: {ramenDish.live2h.toFixed(1)} ({ramenDish.liveN}) • 90d:{' '}
-                    {ramenDish.hist90d.toFixed(1)} ({ramenDish.histN.toLocaleString()})
+                    Awaiting verified customer feedback
                   </span>
                   <span className="material-symbols-outlined text-primary text-title-md" aria-hidden="true">
                     arrow_forward

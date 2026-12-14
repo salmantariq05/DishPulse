@@ -42,9 +42,9 @@ export default function App() {
   const [explorerQuery, setExplorerQuery] = useState<string>('');
   const [explorerBranch, setExplorerBranch] = useState<BranchName | 'all'>('all');
   const [compareIds, setCompareIds] = useState<string[]>([
-    'wood-fired-artisan-pizza',
-    'dry-aged-wagyu-smash',
-    'charred-octopus-nduja',
+    INITIAL_DISHES[0].id,
+    INITIAL_DISHES[1].id,
+    INITIAL_DISHES[2].id,
   ]);
 
   const [dishes, setDishes] = useState<DishRecord[]>(INITIAL_DISHES);

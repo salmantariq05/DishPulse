@@ -24,10 +24,14 @@ type SortKey = 'live2h' | 'recent7d' | 'hist90d' | 'delta' | 'samples';
 
 const CATEGORIES: (DishCategory | 'All')[] = [
   'All',
-  'Wood-Fired',
-  'Butcher & Grill',
-  'Handmade Pasta',
-  'Broth & Seafood',
+  'Pizza',
+  'Burgers',
+  'BBQ',
+  'Karahi',
+  'Sides',
+  'Drinks',
+  'Desserts',
+  'Rolls & Shawarma',
 ];
 
 export function DishExplorerView({
@@ -96,13 +100,13 @@ export function DishExplorerView({
       <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-outline-variant">
         <div className="flex flex-col gap-2">
           <span className="font-mono text-mono-sm text-primary uppercase">
-            Dish Explorer • DEMO DATA Catalog
+            Pakistani Food Catalogue • Sample Menu
           </span>
           <h1 className="font-headline text-headline-lg text-on-surface">
             Inspect Dishes Across Branches &amp; Service Windows
           </h1>
           <p className="font-body text-body-md text-on-surface-variant max-w-2xl">
-            Every plate separates live 2-hour kitchen pass scores from 7-day momentum and 90-day historical baselines.
+            Browse familiar Pakistani dishes. Ratings appear only after real customers submit experiences; this catalogue currently contains sample menu entries, not verified restaurant menus.
           </p>
         </div>
 
@@ -330,7 +334,7 @@ export function DishExplorerView({
                         }`}
                         aria-hidden="true"
                       />
-                      Live 2h: {dish.live2h.toFixed(1)} ({deltaStr})
+                      No verified ratings yet
                     </span>
                     {dish.hasDedicated3D && (
                       <span className="absolute top-3 right-3 px-2.5 py-1 rounded bg-surface/90 border border-outline-variant font-mono text-mono-sm text-primary">
@@ -342,9 +346,9 @@ export function DishExplorerView({
                   <div className="p-5 flex flex-col gap-3">
                     <div className="flex items-center justify-between gap-2 font-mono text-mono-sm text-on-surface-variant">
                       <span>
-                        {dish.category} · ${dish.price}
+                        {dish.category} · {dish.price ? `PKR ${dish.price.toLocaleString()}` : 'Price not verified'}
                       </span>
-                      <span className="tabular-nums">{dish.passMinutes.toFixed(1)}m pass</span>
+                      <span className="tabular-nums">Demo menu</span>
                     </div>
 
                     <button
