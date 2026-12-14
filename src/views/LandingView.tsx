@@ -21,10 +21,10 @@ export function LandingView({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBranch, setSelectedBranch] = useState<BranchName | 'all'>('all');
 
-  const pizzaDish = dishes.find((d) => d.id === 'wood-fired-artisan-pizza') ?? dishes[0];
-  const wagyuDish = dishes.find((d) => d.id === 'dry-aged-wagyu-smash') ?? dishes[1] ?? dishes[0];
-  const octopusDish = dishes.find((d) => d.id === 'charred-octopus-nduja') ?? dishes[2] ?? dishes[0];
-  const ramenDish = dishes.find((d) => d.id === 'smoked-bone-marrow-ramen') ?? dishes[3] ?? dishes[0];
+  const pizzaDish = dishes.find((d) => d.category === 'Pizza') ?? dishes[0];
+  const wagyuDish = dishes.find((d) => d.category === 'Burgers') ?? dishes[1] ?? dishes[0];
+  const octopusDish = dishes.find((d) => d.category === 'BBQ') ?? dishes[2] ?? dishes[0];
+  const ramenDish = dishes.find((d) => d.category === 'Karahi') ?? dishes[3] ?? dishes[0];
 
   const handleFormSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -40,16 +40,16 @@ export function LandingView({
           <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant">
             <span className="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true" />
             <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-              DEMO DATA • 18 BRANCHES SIMULATED
+              PAKISTAN FOOD GUIDE • SAMPLE CATALOGUE
             </span>
           </div>
 
           <h1 className="font-headline text-display-lg text-on-surface text-balance">
-            Every dish, measured in real time.
+            Know what to order before you order.
           </h1>
 
           <p className="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
-            DISHPULSE separates tonight’s kitchen execution from last year’s hype. Inspect individual dishes by branch, compare live service windows against 90-day baselines, and explore every culinary layer before you order.
+            Explore Pakistani favourites and compare dish-level experiences at the branch you visit. Ratings will appear as customers share genuine feedback — no invented scores or review counts.
           </p>
 
           {/* Quick Restaurant & Branch Search */}
@@ -70,7 +70,7 @@ export function LandingView({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search restaurant or dish"
-                placeholder="Search restaurant (e.g. Ember & Rye)..."
+                placeholder="Search a dish or demo menu..."
                 className="w-full pl-9 pr-3 py-2 rounded-lg bg-transparent border-0 text-on-surface placeholder-outline font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
