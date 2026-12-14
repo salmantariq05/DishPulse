@@ -34,7 +34,7 @@ export function LandingView({
   return (
     <div>
       {/* Hero Section with 3D Exploded Pizza Showcase */}
-      <section className="max-w-7xl mx-auto px-page-margin py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <section data-explode-scroll="true"\n      className="max-w-7xl mx-auto px-page-margin py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center lg:min-h-[165vh] lg:items-start">
         {/* Left Editorial Copy */}
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant">
