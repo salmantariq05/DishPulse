@@ -120,7 +120,7 @@ export function CompareDishesView({
                     />
                     {isTopLive && (
                       <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface/90 border border-tertiary/50 font-mono text-mono-sm text-tertiary">
-                        Highest Live Signal
+                        No verified ratings
                       </span>
                     )}
                   </div>
@@ -128,7 +128,7 @@ export function CompareDishesView({
                   <div className="p-5 flex flex-col gap-4">
                     <div>
                       <span className="font-mono text-mono-sm text-on-surface-variant">
-                        {dish.restaurant} — {dish.branch} · ${dish.price}
+                        {dish.restaurant} — {dish.branch} · {dish.price ? `PKR ${dish.price.toLocaleString()}` : 'Price not verified'}
                       </span>
                       <h2 className="font-headline text-headline-md text-on-surface mt-1">
                         {dish.name}
