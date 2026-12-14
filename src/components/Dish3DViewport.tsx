@@ -85,12 +85,12 @@ export function Dish3DViewport({
     stateRef.current.explosionTarget = explodePct / 100;
     if (stateRef.current.selectedIdx === -1) {
       if (explodePct > 15) {
-        setReadoutText('Staged disassembly & internal cutaway active • Click any layer');
+        setReadoutText(scrollControlled ? 'Scroll-controlled layer separation • Select a layer to inspect' : 'Procedural layer separation • Select a layer to inspect');
       } else {
         setReadoutText(scrollControlled ? 'Scroll to separate layers • Scroll upward to reassemble' : `Click “${exploreActionLabel}” to disassemble • Drag to orbit`);
       }
     }
-  }, [explodePct, exploreActionLabel]);
+  }, [explodePct, exploreActionLabel, scrollControlled]);
 
   useEffect(() => {
     if (!scrollControlled) return;
@@ -120,7 +120,7 @@ export function Dish3DViewport({
     stateRef.current.selectedIdx = -1;
     setSelectedLayerIdx(-1);
     setExplodePct(0);
-    setReadoutText(`Click “${exploreActionLabel}” to disassemble • Drag to orbit`);
+    setReadoutText(scrollControlled ? 'Scroll to separate layers • Scroll upward to reassemble' : `Click “${exploreActionLabel}” to disassemble • Drag to orbit`);
   }, [rigKind, exploreActionLabel]);
 
   const selectLayerRef = useRef<(idx: number) => void>(() => {});
