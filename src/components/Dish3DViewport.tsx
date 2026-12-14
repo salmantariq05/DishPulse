@@ -100,8 +100,12 @@ export function Dish3DViewport({
       frame = requestAnimationFrame(() => {
         const element = viewportRef.current;
         if (!element) return;
-        const rect = element.getBoundingClientRect();
-        const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+        const section = element.closest('[data-explode-scroll]') as HTMLElement | null;
+        if (!section) return;
+        const rect = section.getBoundingClientRect();
+        const sectionStart = window.scrollY + rect.top;
+        const scrollDistance = Math.max(1, section.offsetHeight - window.innerHeight);
+        const progress = Math.max(0, Math.min(1, (window.scrollY - sectionStart) / scrollDistance));
         setExplodePct(Math.round(progress * 100));
       });
     };
