@@ -22,9 +22,9 @@ export function LandingView({
   const [selectedBranch, setSelectedBranch] = useState<BranchName | 'all'>('all');
 
   const pizzaDish = dishes.find((d) => d.category === 'Pizza') ?? dishes[0];
-  const wagyuDish = dishes.find((d) => d.category === 'Burgers') ?? dishes[1] ?? dishes[0];
-  const octopusDish = dishes.find((d) => d.category === 'BBQ') ?? dishes[2] ?? dishes[0];
-  const ramenDish = dishes.find((d) => d.category === 'Karahi') ?? dishes[3] ?? dishes[0];
+  const burgerDish = dishes.find((d) => d.category === 'Burgers') ?? dishes[1] ?? dishes[0];
+  const bbqDish = dishes.find((d) => d.category === 'BBQ') ?? dishes[2] ?? dishes[0];
+  const karahiDish = dishes.find((d) => d.category === 'Karahi') ?? dishes[3] ?? dishes[0];
 
   const handleFormSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -190,14 +190,14 @@ export function LandingView({
           {/* Lead Feature (7 cols) */}
           <button
             type="button"
-            onClick={() => onOpenDish(wagyuDish.id)}
+            onClick={() => onOpenDish(burgerDish.id)}
             className="lg:col-span-7 group bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between text-left transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-container-lowest">
               <DishImage
-                src={wagyuDish.imageUrl}
-                alt={wagyuDish.imageAlt}
-                title={wagyuDish.name}
+                src={burgerDish.imageUrl}
+                alt={burgerDish.imageAlt}
+                title={burgerDish.name}
                 className="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]"
               />
               <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/90 border border-tertiary/40 font-label text-label-sm text-tertiary tabular-nums">
@@ -210,10 +210,10 @@ export function LandingView({
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="flex flex-col gap-1">
                   <h3 className="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">
-                    {wagyuDish.name}
+                    {burgerDish.name}
                   </h3>
                   <p className="font-body text-body-md text-on-surface-variant">
-                    {wagyuDish.restaurant} — {wagyuDish.branch} Branch
+                    {burgerDish.restaurant} — {burgerDish.branch} Branch
                   </p>
                 </div>
                 <span className="font-label text-label-sm text-primary inline-flex items-center gap-1">
@@ -230,7 +230,7 @@ export function LandingView({
                     No verified ratings
                   </span>
                   <span className="block font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                    n = {wagyuDish.liveN}
+                    n = {burgerDish.liveN}
                   </span>
                 </div>
                 <div className="px-4">
@@ -238,7 +238,7 @@ export function LandingView({
                     Awaiting real visits
                   </span>
                   <span className="block font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                    n = {wagyuDish.recentN}
+                    n = {burgerDish.recentN}
                   </span>
                 </div>
                 <div className="pl-4">
@@ -246,7 +246,7 @@ export function LandingView({
                     No historical data
                   </span>
                   <span className="block font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                    n = {wagyuDish.histN.toLocaleString()}
+                    n = {burgerDish.histN.toLocaleString()}
                   </span>
                 </div>
               </div>
@@ -258,14 +258,14 @@ export function LandingView({
             {/* Secondary Feature 1 */}
             <button
               type="button"
-              onClick={() => onOpenDish(octopusDish.id)}
+              onClick={() => onOpenDish(bbqDish.id)}
               className="flex-1 group bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden flex flex-col sm:flex-row text-left transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <div className="sm:w-44 h-48 sm:h-auto shrink-0 overflow-hidden bg-surface-container-lowest">
                 <DishImage
-                  src={octopusDish.imageUrl}
-                  alt={octopusDish.imageAlt}
-                  title={octopusDish.name}
+                  src={bbqDish.imageUrl}
+                  alt={bbqDish.imageAlt}
+                  title={bbqDish.name}
                   className="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]"
                 />
               </div>
@@ -276,10 +276,10 @@ export function LandingView({
                     Sample menu item
                   </span>
                   <h3 className="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors">
-                    {octopusDish.name}
+                    {bbqDish.name}
                   </h3>
                   <p className="font-body text-body-md text-on-surface-variant">
-                    {octopusDish.restaurant} — {octopusDish.branch}
+                    {bbqDish.restaurant} — {bbqDish.branch}
                   </p>
                 </div>
                 <div className="pt-3 border-t border-outline-variant flex items-center justify-between">
@@ -296,14 +296,14 @@ export function LandingView({
             {/* Secondary Feature 2 */}
             <button
               type="button"
-              onClick={() => onOpenDish(ramenDish.id)}
+              onClick={() => onOpenDish(karahiDish.id)}
               className="flex-1 group bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden flex flex-col sm:flex-row text-left transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <div className="sm:w-44 h-48 sm:h-auto shrink-0 overflow-hidden bg-surface-container-lowest">
                 <DishImage
-                  src={ramenDish.imageUrl}
-                  alt={ramenDish.imageAlt}
-                  title={ramenDish.name}
+                  src={karahiDish.imageUrl}
+                  alt={karahiDish.imageAlt}
+                  title={karahiDish.name}
                   className="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]"
                 />
               </div>
@@ -314,10 +314,10 @@ export function LandingView({
                     Sample menu item
                   </span>
                   <h3 className="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors truncate">
-                    {ramenDish.name}
+                    {karahiDish.name}
                   </h3>
                   <p className="font-body text-body-md text-on-surface-variant">
-                    {ramenDish.restaurant} — {ramenDish.branch}
+                    {karahiDish.restaurant} — {karahiDish.branch}
                   </p>
                 </div>
                 <div className="pt-3 border-t border-outline-variant flex items-center justify-between">
