@@ -334,7 +334,7 @@ export function DishExplorerView({
                         }`}
                         aria-hidden="true"
                       />
-                      Live 2h: {dish.live2h.toFixed(1)} ({deltaStr})
+                      No verified ratings yet
                     </span>
                     {dish.hasDedicated3D && (
                       <span className="absolute top-3 right-3 px-2.5 py-1 rounded bg-surface/90 border border-outline-variant font-mono text-mono-sm text-primary">
@@ -346,9 +346,9 @@ export function DishExplorerView({
                   <div className="p-5 flex flex-col gap-3">
                     <div className="flex items-center justify-between gap-2 font-mono text-mono-sm text-on-surface-variant">
                       <span>
-                        {dish.category} · ${dish.price}
+                        {dish.category} · {dish.price ? `PKR ${dish.price.toLocaleString()}` : 'Price not verified'}
                       </span>
-                      <span className="tabular-nums">{dish.passMinutes.toFixed(1)}m pass</span>
+                      <span className="tabular-nums">Demo menu</span>
                     </div>
 
                     <button
