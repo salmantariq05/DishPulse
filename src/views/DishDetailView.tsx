@@ -558,7 +558,7 @@ export function DishDetailView({
                 aria-invalid={Boolean(errors.tastingNote)}
                 aria-describedby={errors.tastingNote ? 'exp-note-err' : undefined}
                 onChange={(e) => setTastingNote(e.target.value)}
-                placeholder="Note sear crispness, seasoning balance, temperature at pass..."
+                placeholder="Describe what you actually experienced: taste, freshness, temperature, portion or value..."
                 className="px-3 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface placeholder-outline font-body text-body-md focus:outline-none focus:border-primary"
               />
               {errors.tastingNote && (
@@ -577,7 +577,7 @@ export function DishDetailView({
                 type="text"
                 value={dinerHandle}
                 onChange={(e) => setDinerHandle(e.target.value)}
-                placeholder="e.g. Elena M."
+                placeholder="Optional display name"
                 className="px-3 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface placeholder-outline font-body text-body-md focus:outline-none focus:border-primary"
               />
             </div>
