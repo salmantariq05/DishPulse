@@ -167,10 +167,10 @@ export function LandingView({
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div className="flex flex-col gap-2">
             <span className="font-mono text-mono-sm text-primary uppercase">
-              Branch-Verified Dishes • DEMO DATA
+              Pakistani Food Favourites • SAMPLE MENU
             </span>
             <h2 className="font-headline text-headline-lg text-on-surface">
-              Tonight’s Highest-Signal Plates
+              Explore the menu
             </h2>
           </div>
 
@@ -202,7 +202,7 @@ export function LandingView({
               />
               <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/90 border border-tertiary/40 font-label text-label-sm text-tertiary tabular-nums">
                 <span className="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true" />
-                Live 2h: {wagyuDish.live2h.toFixed(1)} (n = {wagyuDish.liveN})
+                Sample menu item
               </span>
             </div>
 
@@ -227,7 +227,7 @@ export function LandingView({
               <div className="grid grid-cols-3 pt-4 border-t border-outline-variant divide-x divide-outline-variant">
                 <div className="pr-4">
                   <span className="block font-mono text-mono-sm text-tertiary tabular-nums">
-                    Live 2h: {wagyuDish.live2h.toFixed(1)}
+                    No verified ratings
                   </span>
                   <span className="block font-mono text-mono-sm text-on-surface-variant tabular-nums">
                     n = {wagyuDish.liveN}
@@ -235,7 +235,7 @@ export function LandingView({
                 </div>
                 <div className="px-4">
                   <span className="block font-mono text-mono-sm text-on-surface tabular-nums">
-                    Recent 7d: {wagyuDish.recent7d.toFixed(1)}
+                    Awaiting real visits
                   </span>
                   <span className="block font-mono text-mono-sm text-on-surface-variant tabular-nums">
                     n = {wagyuDish.recentN}
@@ -243,7 +243,7 @@ export function LandingView({
                 </div>
                 <div className="pl-4">
                   <span className="block font-mono text-mono-sm text-secondary tabular-nums">
-                    Hist 90d: {wagyuDish.hist90d.toFixed(1)}
+                    No historical data
                   </span>
                   <span className="block font-mono text-mono-sm text-on-surface-variant tabular-nums">
                     n = {wagyuDish.histN.toLocaleString()}
@@ -273,7 +273,7 @@ export function LandingView({
                 <div className="flex flex-col gap-1.5 min-w-0">
                   <span className="inline-flex items-center gap-1.5 self-start font-mono text-mono-sm text-tertiary tabular-nums">
                     <span className="w-1.5 h-1.5 rounded-full bg-tertiary" aria-hidden="true" />
-                    Live 2h: {octopusDish.live2h.toFixed(1)} (n = {octopusDish.liveN})
+                    Sample menu item
                   </span>
                   <h3 className="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors">
                     {octopusDish.name}
@@ -284,8 +284,7 @@ export function LandingView({
                 </div>
                 <div className="pt-3 border-t border-outline-variant flex items-center justify-between">
                   <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                    7d: {octopusDish.recent7d.toFixed(1)} ({octopusDish.recentN}) • 90d:{' '}
-                    {octopusDish.hist90d.toFixed(1)} ({octopusDish.histN})
+                    Awaiting verified customer feedback
                   </span>
                   <span className="material-symbols-outlined text-primary text-title-md" aria-hidden="true">
                     arrow_forward
@@ -312,7 +311,7 @@ export function LandingView({
                 <div className="flex flex-col gap-1.5 min-w-0">
                   <span className="inline-flex items-center gap-1.5 self-start font-mono text-mono-sm text-primary tabular-nums">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
-                    Recent 7d: {ramenDish.recent7d.toFixed(1)} (n = {ramenDish.recentN})
+                    Sample menu item
                   </span>
                   <h3 className="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors truncate">
                     {ramenDish.name}
@@ -323,8 +322,7 @@ export function LandingView({
                 </div>
                 <div className="pt-3 border-t border-outline-variant flex items-center justify-between">
                   <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                    2h: {ramenDish.live2h.toFixed(1)} ({ramenDish.liveN}) • 90d:{' '}
-                    {ramenDish.hist90d.toFixed(1)} ({ramenDish.histN.toLocaleString()})
+                    Awaiting verified customer feedback
                   </span>
                   <span className="material-symbols-outlined text-primary text-title-md" aria-hidden="true">
                     arrow_forward
