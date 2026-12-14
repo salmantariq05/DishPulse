@@ -123,26 +123,26 @@ export function LandingView({
           <div className="grid grid-cols-3 pt-6 border-t border-outline-variant divide-x divide-outline-variant">
             <div className="flex flex-col gap-1 pr-4">
               <span className="font-mono text-mono-md text-tertiary tabular-nums">
-                {pizzaDish.live2h.toFixed(1)} / 5.0
+                No verified ratings
               </span>
               <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                Live 2h • n = {pizzaDish.liveN}
+                Live feedback begins with real visits
               </span>
             </div>
             <div className="flex flex-col gap-1 px-4">
               <span className="font-mono text-mono-md text-primary tabular-nums">
-                {pizzaDish.recent7d.toFixed(1)} / 5.0
+                Branch-specific
               </span>
               <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                Recent 7d • n = {pizzaDish.recentN}
+                Experiences, not generic stars
               </span>
             </div>
             <div className="flex flex-col gap-1 pl-4">
               <span className="font-mono text-mono-md text-secondary tabular-nums">
-                {pizzaDish.hist90d.toFixed(1)} / 5.0
+                PKR
               </span>
               <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                Hist 90d • n = {pizzaDish.histN.toLocaleString()}
+                Prices after menu verification
               </span>
             </div>
           </div>
