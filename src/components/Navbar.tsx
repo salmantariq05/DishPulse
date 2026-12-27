@@ -38,7 +38,7 @@ export function Navbar({ currentRoute, compareCount, onNavigate }: NavbarProps) 
           </span>
         </button>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
           {navItems.map((item) => {
             const active = currentRoute === item.route;
             return (
@@ -60,7 +60,7 @@ export function Navbar({ currentRoute, compareCount, onNavigate }: NavbarProps) 
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
-          <span className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">
+          <span className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">
             <span className="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true" />
             <span>DEMO DATA • Illustrative Feed</span>
           </span>
@@ -68,7 +68,7 @@ export function Navbar({ currentRoute, compareCount, onNavigate }: NavbarProps) 
           <button
             type="button"
             onClick={() => handleNav('explorer')}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap shrink-0"
           >
             <span>Explore Dishes</span>
           </button>
@@ -78,7 +78,7 @@ export function Navbar({ currentRoute, compareCount, onNavigate }: NavbarProps) 
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-lg bg-surface-container border border-outline-variant text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-lg bg-surface-container border border-outline-variant text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               {mobileMenuOpen ? 'close' : 'menu'}
@@ -90,7 +90,7 @@ export function Navbar({ currentRoute, compareCount, onNavigate }: NavbarProps) 
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-outline-variant bg-surface-container-lowest px-page-margin py-4 flex flex-col gap-2"
+          className="lg:hidden border-t border-outline-variant bg-surface-container-lowest px-page-margin py-4 flex flex-col gap-2"
         >
           {navItems.map((item) => {
             const active = currentRoute === item.route;
