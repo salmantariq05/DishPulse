@@ -182,13 +182,13 @@ export function buildDishRig(kind: RigKind, maxAnisotropy = 4): BuiltDishRig {
 
   if (kind === 'pizza') {
     layerMeta = [
-      { name: 'Sweet Basil & Chili Oil', score: '97% Aroma • n = 24', assembledY: 0.175, explodedY: 1.92, startT: 0.0, endT: 0.55 },
-      { name: 'Cup-and-Char Pepperoni', score: '96% Crisp Edge • n = 24', assembledY: 0.145, explodedY: 1.38, startT: 0.08, endT: 0.68 },
-      { name: 'Cremini & Red Onion', score: '94% Caramelized • n = 24', assembledY: 0.125, explodedY: 0.86, startT: 0.14, endT: 0.76 },
-      { name: 'Kalamata & Bell Peppers', score: '93% Brine & Char • n = 24', assembledY: 0.112, explodedY: 0.36, startT: 0.2, endT: 0.82 },
-      { name: 'Fior di Latte Mozzarella', score: '95% Blister Melt • n = 24', assembledY: 0.088, explodedY: -0.18, startT: 0.26, endT: 0.88 },
-      { name: 'San Marzano Tomato', score: '94% Bright Acidity • n = 24', assembledY: 0.048, explodedY: -0.72, startT: 0.34, endT: 0.94 },
-      { name: 'Wood-Fired Sourdough', score: '98% Leopard Char • n = 24', assembledY: 0.0, explodedY: -1.26, startT: 0.4, endT: 1.0 },
+      { name: 'Fresh Coriander & Green Chilli', score: 'Ingredient anatomy • no ratings', assembledY: 0.175, explodedY: 1.92, startT: 0.0, endT: 0.55 },
+      { name: 'Chicken Tikka Pieces', score: 'Ingredient anatomy • no ratings', assembledY: 0.145, explodedY: 1.38, startT: 0.08, endT: 0.68 },
+      { name: 'Onion & Capsicum', score: 'Ingredient anatomy • no ratings', assembledY: 0.125, explodedY: 0.86, startT: 0.14, endT: 0.76 },
+      { name: 'Mozzarella Cheese', score: 'Ingredient anatomy • no ratings', assembledY: 0.112, explodedY: 0.36, startT: 0.2, endT: 0.82 },
+      { name: 'Pizza Sauce', score: 'Ingredient anatomy • no ratings', assembledY: 0.088, explodedY: -0.18, startT: 0.26, endT: 0.88 },
+      { name: 'Seasoned Pizza Base', score: 'Ingredient anatomy • no ratings', assembledY: 0.048, explodedY: -0.72, startT: 0.34, endT: 0.94 },
+      { name: 'Golden Baked Crust', score: 'Ingredient anatomy • no ratings', assembledY: 0.0, explodedY: -1.26, startT: 0.4, endT: 1.0 },
     ];
 
     const doughTex = trackTex(

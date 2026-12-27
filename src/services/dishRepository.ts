@@ -1,5 +1,6 @@
 import {
   BRANCH_SUMMARIES,
+  BRANCH_LIST,
   INITIAL_DISHES,
   INITIAL_PULSE_EVENTS,
   type BranchName,
@@ -7,6 +8,7 @@ import {
   type DishRecord,
   type PulseEvent,
 } from '../data/dishes';
+import { log } from '../utils/logger';
 
 export interface StructuredExperienceInput {
   dishId: string;
@@ -44,7 +46,11 @@ function readStoredExperiences(): SubmittedExperience[] {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    const validDishIds = new Set(INITIAL_DISHES.map((dish) => dish.id));
+    return parsed.filter((item): item is SubmittedExperience =>
+      Boolean(item && validDishIds.has(item.dishId) && BRANCH_LIST.includes(item.branch))
+    );
   } catch {
     return [];
   }
@@ -54,8 +60,9 @@ function writeStoredExperiences(items: SubmittedExperience[]): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  } catch {
-    // Ignore storage quota errors gracefully
+  } catch (error) {
+    log('error', 'experience.save_failed', { error });
+    throw new Error('Your browser could not save this check-in. Storage may be full or turned off.');
   }
 }
 
@@ -147,6 +154,23 @@ export class DemoLocalDishRepository implements DishPulseRepository {
   }
 }
 
+const API_TIMEOUT_MS = 8000;
+
+/** `fetch` that gives up after a set time instead of leaving the visitor waiting forever. */
+async function fetchWithTimeout(url: string, init: RequestInit = {}): Promise<Response> {
+  try {
+    return await fetch(url, { ...init, signal: AbortSignal.timeout(API_TIMEOUT_MS) });
+  } catch (error) {
+    const timedOut = error instanceof DOMException && error.name === 'TimeoutError';
+    log('error', timedOut ? 'api.timeout' : 'api.network_error', { url, error });
+    throw new Error(
+      timedOut
+        ? 'The server took too long to answer. Please try again.'
+        : 'Could not reach the server. Check your connection and try again.'
+    );
+  }
+}
+
 /**
  * Supabase-ready server-proxy adapter (no client-side credentials).
  * Enable once backend `/api/*` routes are configured with SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
@@ -157,39 +181,39 @@ export class ServerApiDishRepository implements DishPulseRepository {
   constructor(private readonly baseUrl = '/api') {}
 
   async listDishes(): Promise<DishRecord[]> {
-    const res = await fetch(`${this.baseUrl}/dishes`);
+    const res = await fetchWithTimeout(`${this.baseUrl}/dishes`);
     if (!res.ok) throw new Error(`Failed to fetch dishes (${res.status})`);
     return res.json();
   }
 
   async getDishById(id: string): Promise<DishRecord | undefined> {
-    const res = await fetch(`${this.baseUrl}/dishes/${encodeURIComponent(id)}`);
+    const res = await fetchWithTimeout(`${this.baseUrl}/dishes/${encodeURIComponent(id)}`);
     if (res.status === 404) return undefined;
     if (!res.ok) throw new Error(`Failed to fetch dish (${res.status})`);
     return res.json();
   }
 
   async listBranchSummaries(): Promise<BranchSummary[]> {
-    const res = await fetch(`${this.baseUrl}/branches`);
+    const res = await fetchWithTimeout(`${this.baseUrl}/branches`);
     if (!res.ok) throw new Error(`Failed to fetch branches (${res.status})`);
     return res.json();
   }
 
   async listPulseEvents(): Promise<PulseEvent[]> {
-    const res = await fetch(`${this.baseUrl}/pulse`);
+    const res = await fetchWithTimeout(`${this.baseUrl}/pulse`);
     if (!res.ok) throw new Error(`Failed to fetch pulse events (${res.status})`);
     return res.json();
   }
 
   async listSubmittedExperiences(dishId?: string): Promise<SubmittedExperience[]> {
     const query = dishId ? `?dishId=${encodeURIComponent(dishId)}` : '';
-    const res = await fetch(`${this.baseUrl}/experiences${query}`);
+    const res = await fetchWithTimeout(`${this.baseUrl}/experiences${query}`);
     if (!res.ok) throw new Error(`Failed to fetch experiences (${res.status})`);
     return res.json();
   }
 
   async submitExperience(input: StructuredExperienceInput): Promise<SubmittedExperience> {
-    const res = await fetch(`${this.baseUrl}/experiences`, {
+    const res = await fetchWithTimeout(`${this.baseUrl}/experiences`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(input),

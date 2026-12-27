@@ -6,6 +6,7 @@ import {
   type DishRecord,
 } from '../data/dishes';
 import { DishImage } from '../components/DishImage';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
 
 interface DishExplorerViewProps {
   dishes: DishRecord[];
@@ -22,12 +23,18 @@ interface DishExplorerViewProps {
 
 type SortKey = 'live2h' | 'recent7d' | 'hist90d' | 'delta' | 'samples';
 
+const PAGE_SIZE = 9;
+
 const CATEGORIES: (DishCategory | 'All')[] = [
   'All',
-  'Wood-Fired',
-  'Butcher & Grill',
-  'Handmade Pasta',
-  'Broth & Seafood',
+  'Pizza',
+  'Burgers',
+  'BBQ',
+  'Karahi',
+  'Sides',
+  'Drinks',
+  'Desserts',
+  'Rolls & Shawarma',
 ];
 
 export function DishExplorerView({
@@ -43,11 +50,21 @@ export function DishExplorerView({
   onRetryLoad,
 }: DishExplorerViewProps) {
   const [query, setQuery] = useState(initialQuery);
+  const debouncedQuery = useDebouncedValue(query);
   const [branchFilter, setBranchFilter] = useState<BranchName | 'all'>(initialBranch);
   const [restaurantFilter, setRestaurantFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<DishCategory | 'All'>('All');
   const [minLiveScore, setMinLiveScore] = useState<number>(0);
   const [sortBy, setSortBy] = useState<SortKey>('live2h');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  // Any change to the search or filters starts again from the first page
+  const filterKey = [debouncedQuery, branchFilter, restaurantFilter, categoryFilter, minLiveScore, sortBy].join('|');
+  const [trackedFilterKey, setTrackedFilterKey] = useState(filterKey);
+  if (trackedFilterKey !== filterKey) {
+    setTrackedFilterKey(filterKey);
+    setVisibleCount(PAGE_SIZE);
+  }
 
   const restaurants = useMemo(() => {
     const unique = Array.from(new Set(dishes.map((d) => d.restaurant)));
@@ -55,7 +72,7 @@ export function DishExplorerView({
   }, [dishes]);
 
   const filteredDishes = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = debouncedQuery.trim().toLowerCase();
     return dishes
       .filter((d) => {
         if (branchFilter !== 'all') {
@@ -79,7 +96,9 @@ export function DishExplorerView({
         if (sortBy === 'samples') return b.liveN - a.liveN;
         return b.live2h - b.hist90d - (a.live2h - a.hist90d);
       });
-  }, [dishes, query, branchFilter, restaurantFilter, categoryFilter, minLiveScore, sortBy]);
+  }, [dishes, debouncedQuery, branchFilter, restaurantFilter, categoryFilter, minLiveScore, sortBy]);
+
+  const pagedDishes = filteredDishes.slice(0, visibleCount);
 
   const resetFilters = () => {
     setQuery('');
@@ -96,13 +115,13 @@ export function DishExplorerView({
       <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-outline-variant">
         <div className="flex flex-col gap-2">
           <span className="font-mono text-mono-sm text-primary uppercase">
-            Dish Explorer • DEMO DATA Catalog
+            Pakistani Food Catalogue • Sample Menu
           </span>
           <h1 className="font-headline text-headline-lg text-on-surface">
             Inspect Dishes Across Branches &amp; Service Windows
           </h1>
           <p className="font-body text-body-md text-on-surface-variant max-w-2xl">
-            Every plate separates live 2-hour kitchen pass scores from 7-day momentum and 90-day historical baselines.
+            Browse familiar Pakistani dishes. Ratings appear only after real customers submit experiences; this catalogue currently contains sample menu entries, not verified restaurant menus.
           </p>
         </div>
 
@@ -226,7 +245,7 @@ export function DishExplorerView({
             </select>
 
             <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-              {filteredDishes.length} of {dishes.length} shown
+              {pagedDishes.length} of {filteredDishes.length} shown
             </span>
           </div>
         </div>
@@ -296,7 +315,7 @@ export function DishExplorerView({
       {/* Dish Cards Grid */}
       {!loading && !error && filteredDishes.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredDishes.map((dish) => {
+          {pagedDishes.map((dish) => {
             const delta = dish.live2h - dish.hist90d;
             const inCompare = compareIds.includes(dish.id);
             const deltaStr = `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} vs 90d`;
@@ -330,7 +349,7 @@ export function DishExplorerView({
                         }`}
                         aria-hidden="true"
                       />
-                      Live 2h: {dish.live2h.toFixed(1)} ({deltaStr})
+                      No verified ratings yet
                     </span>
                     {dish.hasDedicated3D && (
                       <span className="absolute top-3 right-3 px-2.5 py-1 rounded bg-surface/90 border border-outline-variant font-mono text-mono-sm text-primary">
@@ -342,9 +361,9 @@ export function DishExplorerView({
                   <div className="p-5 flex flex-col gap-3">
                     <div className="flex items-center justify-between gap-2 font-mono text-mono-sm text-on-surface-variant">
                       <span>
-                        {dish.category} · ${dish.price}
+                        {dish.category} · {dish.price ? `PKR ${dish.price.toLocaleString()}` : 'Price not verified'}
                       </span>
-                      <span className="tabular-nums">{dish.passMinutes.toFixed(1)}m pass</span>
+                      <span className="tabular-nums">Demo menu</span>
                     </div>
 
                     <button
@@ -420,6 +439,16 @@ export function DishExplorerView({
             );
           })}
         </div>
+      )}
+
+      {!loading && !error && pagedDishes.length < filteredDishes.length && (
+        <button
+          type="button"
+          onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+          className="self-center px-6 py-3 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Show {Math.min(PAGE_SIZE, filteredDishes.length - pagedDishes.length)} more dishes
+        </button>
       )}
     </section>
   );
