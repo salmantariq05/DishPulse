@@ -18,6 +18,7 @@ import { DishExplorerView } from './views/DishExplorerView';
 import { LiveBranchPulseView } from './views/LiveBranchPulseView';
 import { DishDetailView } from './views/DishDetailView';
 import { CompareDishesView } from './views/CompareDishesView';
+import { log } from './utils/logger';
 
 function parseHashRoute(): { route: AppRoute; dishId?: string } {
   if (typeof window === 'undefined') return { route: 'overview' };
@@ -54,8 +55,9 @@ export default function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
+  // `silent` refreshes the numbers without flashing the loading skeletons
+  const loadData = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     setError(null);
     try {
       const [dishList, branchList, eventsList, subsList] = await Promise.all([
@@ -69,6 +71,7 @@ export default function App() {
       setPulseEvents(eventsList);
       setSubmittedExperiences(subsList);
     } catch (err) {
+      log('error', 'data.load_failed', { error: err });
       setError(err instanceof Error ? err.message : 'Unable to load DishPulse data.');
     } finally {
       setLoading(false);
@@ -140,8 +143,22 @@ export default function App() {
 
   const handleSubmitExperience = useCallback(
     async (input: StructuredExperienceInput) => {
-      await dishRepository.submitExperience(input);
-      await loadData();
+      // Optimistic UI: show the check-in immediately, then undo it if saving fails
+      const pending: SubmittedExperience = {
+        ...input,
+        id: `pending-${crypto.randomUUID()}`,
+        createdAtIso: new Date().toISOString(),
+        timestampLabel: 'Saving…',
+        source: 'USER_LOCAL_SESSION',
+      };
+      setSubmittedExperiences((prev) => [pending, ...prev]);
+      try {
+        await dishRepository.submitExperience(input);
+      } catch (err) {
+        setSubmittedExperiences((prev) => prev.filter((item) => item.id !== pending.id));
+        throw err;
+      }
+      await loadData(true);
     },
     [loadData]
   );
@@ -156,7 +173,7 @@ export default function App() {
         onNavigate={(r) => navigate(r)}
       />
 
-      <main className="flex-1">
+      <main key={route} className="flex-1 page-enter">
         {route === 'overview' && (
           <LandingView
             dishes={dishes}
@@ -177,7 +194,7 @@ export default function App() {
             onToggleCompare={handleToggleCompare}
             onOpenDish={handleOpenDish}
             onOpenCompare={() => navigate('compare')}
-            onRetryLoad={loadData}
+            onRetryLoad={() => void loadData()}
           />
         )}
 

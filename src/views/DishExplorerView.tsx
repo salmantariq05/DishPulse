@@ -6,6 +6,7 @@ import {
   type DishRecord,
 } from '../data/dishes';
 import { DishImage } from '../components/DishImage';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
 
 interface DishExplorerViewProps {
   dishes: DishRecord[];
@@ -21,6 +22,8 @@ interface DishExplorerViewProps {
 }
 
 type SortKey = 'live2h' | 'recent7d' | 'hist90d' | 'delta' | 'samples';
+
+const PAGE_SIZE = 9;
 
 const CATEGORIES: (DishCategory | 'All')[] = [
   'All',
@@ -47,11 +50,21 @@ export function DishExplorerView({
   onRetryLoad,
 }: DishExplorerViewProps) {
   const [query, setQuery] = useState(initialQuery);
+  const debouncedQuery = useDebouncedValue(query);
   const [branchFilter, setBranchFilter] = useState<BranchName | 'all'>(initialBranch);
   const [restaurantFilter, setRestaurantFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<DishCategory | 'All'>('All');
   const [minLiveScore, setMinLiveScore] = useState<number>(0);
   const [sortBy, setSortBy] = useState<SortKey>('live2h');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  // Any change to the search or filters starts again from the first page
+  const filterKey = [debouncedQuery, branchFilter, restaurantFilter, categoryFilter, minLiveScore, sortBy].join('|');
+  const [trackedFilterKey, setTrackedFilterKey] = useState(filterKey);
+  if (trackedFilterKey !== filterKey) {
+    setTrackedFilterKey(filterKey);
+    setVisibleCount(PAGE_SIZE);
+  }
 
   const restaurants = useMemo(() => {
     const unique = Array.from(new Set(dishes.map((d) => d.restaurant)));
@@ -59,7 +72,7 @@ export function DishExplorerView({
   }, [dishes]);
 
   const filteredDishes = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = debouncedQuery.trim().toLowerCase();
     return dishes
       .filter((d) => {
         if (branchFilter !== 'all') {
@@ -83,7 +96,9 @@ export function DishExplorerView({
         if (sortBy === 'samples') return b.liveN - a.liveN;
         return b.live2h - b.hist90d - (a.live2h - a.hist90d);
       });
-  }, [dishes, query, branchFilter, restaurantFilter, categoryFilter, minLiveScore, sortBy]);
+  }, [dishes, debouncedQuery, branchFilter, restaurantFilter, categoryFilter, minLiveScore, sortBy]);
+
+  const pagedDishes = filteredDishes.slice(0, visibleCount);
 
   const resetFilters = () => {
     setQuery('');
@@ -230,7 +245,7 @@ export function DishExplorerView({
             </select>
 
             <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-              {filteredDishes.length} of {dishes.length} shown
+              {pagedDishes.length} of {filteredDishes.length} shown
             </span>
           </div>
         </div>
@@ -300,7 +315,7 @@ export function DishExplorerView({
       {/* Dish Cards Grid */}
       {!loading && !error && filteredDishes.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredDishes.map((dish) => {
+          {pagedDishes.map((dish) => {
             const delta = dish.live2h - dish.hist90d;
             const inCompare = compareIds.includes(dish.id);
             const deltaStr = `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} vs 90d`;
@@ -424,6 +439,16 @@ export function DishExplorerView({
             );
           })}
         </div>
+      )}
+
+      {!loading && !error && pagedDishes.length < filteredDishes.length && (
+        <button
+          type="button"
+          onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+          className="self-center px-6 py-3 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Show {Math.min(PAGE_SIZE, filteredDishes.length - pagedDishes.length)} more dishes
+        </button>
       )}
     </section>
   );

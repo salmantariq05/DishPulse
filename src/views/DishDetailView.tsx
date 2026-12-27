@@ -4,7 +4,7 @@ import type {
   StructuredExperienceInput,
   SubmittedExperience,
 } from '../services/dishRepository';
-import { Dish3DViewport } from '../components/Dish3DViewport';
+import { LazyDish3DViewport } from '../components/LazyDish3DViewport';
 import { DishImage } from '../components/DishImage';
 
 interface DishDetailViewProps {
@@ -131,7 +131,7 @@ export function DishDetailView({
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 min-w-0 max-w-full">
           <label htmlFor="dish-switcher" className="font-mono text-mono-sm text-on-surface-variant">
             Inspect Dish:
           </label>
@@ -139,7 +139,7 @@ export function DishDetailView({
             id="dish-switcher"
             value={dish.id}
             onChange={(e) => onSelectDish(e.target.value)}
-            className="px-3 py-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm focus:outline-none focus:border-primary"
+            className="min-w-0 max-w-full px-3 py-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm focus:outline-none focus:border-primary"
           >
             {allDishes.map((d) => (
               <option key={d.id} value={d.id}>
@@ -256,7 +256,7 @@ export function DishDetailView({
         {/* Right Showcase: Dedicated 3D WebGL OR Layered 2D Placeholder */}
         <div className="lg:col-span-7">
           {dish.hasDedicated3D ? (
-            <Dish3DViewport
+            <LazyDish3DViewport
               dishTitle={`${dish.name} — ${dish.branch}`}
               rigKind={dish.rigKind}
               layers={dish.layers}
@@ -288,6 +288,7 @@ export function DishDetailView({
                     src={dish.imageUrl}
                     alt={dish.imageAlt}
                     title={dish.name}
+                    sizes="(min-width: 1024px) 700px, 100vw"
                     className="w-full h-full object-cover"
                   />
                 </div>

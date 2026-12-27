@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import type { BranchName, DishRecord } from '../data/dishes';
 import { BRANCH_LIST } from '../data/dishes';
-import { Dish3DViewport } from '../components/Dish3DViewport';
+import { LazyDish3DViewport } from '../components/LazyDish3DViewport';
 import { DishImage } from '../components/DishImage';
 import type { AppRoute } from '../components/Navbar';
 
@@ -152,7 +152,7 @@ export function LandingView({
 
         {/* Right Interactive 3D Exploded Pizza Composition */}
         <div className="lg:col-span-7 lg:sticky lg:top-24 lg:self-start">
-          <Dish3DViewport
+          <LazyDish3DViewport
             dishTitle={`${pizzaDish.name} — ${pizzaDish.branch}`}
             rigKind="pizza"
             layers={pizzaDish.layers}
@@ -200,6 +200,7 @@ export function LandingView({
                 src={burgerDish.imageUrl}
                 alt={burgerDish.imageAlt}
                 title={burgerDish.name}
+                sizes="(min-width: 1024px) 680px, 100vw"
                 className="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]"
               />
               <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/90 border border-tertiary/40 font-label text-label-sm text-tertiary tabular-nums">
