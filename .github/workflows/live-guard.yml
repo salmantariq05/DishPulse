@@ -1,0 +1,57 @@
+name: Live guard
+# After each release: test the live site and undo the release if it is broken.
+# Every day: test the site and its p95 speed. GitHub emails the owner when a check fails.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SITE: https://dishpulse.vercel.app
+jobs:
+  daily:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/smoke.mjs "$SITE" --check-speed
+  release:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: release-guard
+    permissions:
+      contents: write
+      statuses: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wait for Vercel to publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 60); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" \
+              --jq '[.statuses[] | select(.context == "Vercel")][0].state // "pending"' || echo pending)
+            case "$state" in
+              success) sleep 20; exit 0 ;;
+              failure|error) echo "::error::The build failed, so the previous version is still live."; exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "::error::Vercel did not finish within 10 minutes."; exit 1
+      - name: Test the live site, or undo the release
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          for _ in 1 2 3 4 5; do
+            if node scripts/smoke.mjs "$SITE"; then exit 0; fi
+            sleep 20
+          done
+          bash scripts/rollback.sh "$BEFORE" "$GITHUB_SHA"
+          echo "::error::The new release was broken, so the previous version was restored."; exit 1
